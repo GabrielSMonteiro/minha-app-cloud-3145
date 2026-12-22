@@ -7,7 +7,7 @@ def test_health_endpoint():
     assert resp.status_code == 200
     body = resp.get_json()
     assert body["status"] == "ok"
-    assert body["aluno_id"] == "aluno-0000"
+    assert body["aluno_id"] == "aluno-3145"
 
 
 def test_put_item_valido():
