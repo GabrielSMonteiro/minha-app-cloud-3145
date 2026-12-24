@@ -1,0 +1,24 @@
+{
+  "aluno_id": "aluno-3145",
+  "device_id": "sensor-3145",
+  "total_recebidos": 7,
+  "total_processados": 5,
+  "total_duplicados_ignorados": 1,
+  "total_invalidos_dlq": 1,
+  "temperatura_media_c": 20.1,
+  "umidade_media_pct": 58.42,
+  "event_ids_processados": [
+    "8b346e95-8b12-412d-abfc-e7bcf66e14fe",
+    "9f91101a-4775-4b8b-9545-6223cf82e6cc",
+    "aad05940-f551-4e40-a853-25e0e8c04423",
+    "e77cb568-67c0-43c2-b576-9459cdc2690d",
+    "06c95417-9e83-4975-9a50-8b50f6323f63"
+  ],
+  "dlq_resumo": [
+    {
+      "event_id": "77fc260e-9eaf-4cb3-8622-362c2d918a2f",
+      "motivo": "campos obrigatorios ausentes: umidade_pct"
+    }
+  ],
+  "atualizado_em": "2026-12-24T08:42:41.698617+00:00"
+}

@@ -1,0 +1,1 @@
+{"event_id": "77fc260e-9eaf-4cb3-8622-362c2d918a2f", "device_id": "sensor-3145", "motivo": "campos obrigatorios ausentes: umidade_pct", "evento": {"event_id": "77fc260e-9eaf-4cb3-8622-362c2d918a2f", "device_id": "sensor-3145", "timestamp": "2026-12-24T08:42:41.292834+00:00", "temperatura_c": "erro_leitura"}, "isolado_em": "2026-12-24T08:42:41.697613+00:00"}
