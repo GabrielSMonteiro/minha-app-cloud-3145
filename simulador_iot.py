@@ -39,12 +39,10 @@ def main():
         publicar_na_fila(evento, f"VALIDO-{i}")
         time.sleep(0.5)
 
-    # Injecao proposital de 1 evento duplicado (mesmo event_id do 2o evento)
     evento_duplicado = dict(eventos_validos[1])
     publicar_na_fila(evento_duplicado, "DUPLICADO")
     time.sleep(0.5)
 
-    # Injecao proposital de 1 evento invalido (temperatura invalida e sem umidade_pct)
     evento_invalido = {
         "event_id": str(uuid.uuid4()),
         "device_id": DEVICE_ID,
