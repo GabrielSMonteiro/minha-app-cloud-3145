@@ -1,0 +1,69 @@
+name: minha-app-cloud-3145
+
+x-app: &app
+  image: minha-app-cloud:3145-v2
+  build: .
+  environment:
+    RABBITMQ_HOST: rabbitmq
+    DB_PATH: /app/estado/eventos_3145.db
+    RESUMO_PATH: /app/dados/resumo_iot_3145.json
+  volumes:
+    - estado:/app/estado
+    - ./dados:/app/dados
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-alpine
+    container_name: rabbitmq-3145
+    hostname: rabbitmq-3145
+    volumes:
+      - broker:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+  api:
+    <<: *app
+    container_name: api-3145
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  consumidor:
+    <<: *app
+    container_name: consumidor-3145
+    command: ["python", "-m", "iot.consumidor"]
+    restart: unless-stopped
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  simulador:
+    <<: *app
+    container_name: simulador-3145
+    command: ["python", "-m", "iot.simulador"]
+    restart: "no"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      consumidor:
+        condition: service_started
+
+  resumo:
+    <<: *app
+    container_name: resumo-3145
+    command: ["python", "-m", "iot.gerar_resumo"]
+    profiles: ["batch"]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+volumes:
+  estado:
+  broker:

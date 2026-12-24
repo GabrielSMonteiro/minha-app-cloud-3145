@@ -1,49 +1,57 @@
 import json
 import os
-from flask import Flask, jsonify, make_response, request
+
+from flask import Flask, jsonify, request
+
+ALUNO_ID = "aluno-3145"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(__name__)
-
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-RESUMO_IOT_PATH = os.path.join(BASE_DIR, "dados", "resumo_iot_3145.json")
-
-ITENS = {}
+app.config["RESUMO_PATH"] = os.getenv(
+    "RESUMO_PATH", os.path.join(BASE_DIR, "dados", "resumo_iot_3145.json")
+)
 
 
-@app.route("/", methods=["GET"])
+@app.after_request
+def identificar_resposta(resp):
+    resp.headers["X-Aluno-Id"] = ALUNO_ID
+    return resp
+
+
+@app.get("/")
 def index():
     return jsonify(
         {
             "servico": "minha-app-cloud-3145",
-            "aluno_id": "aluno-3145",
+            "aluno_id": ALUNO_ID,
             "endpoints": ["/health", "/itens/<item_id>", "/resumo"],
         }
-    ), 200
+    )
 
 
-@app.route("/health", methods=["GET"])
+@app.get("/health")
 def health():
-    return jsonify({"status": "ok", "aluno_id": "aluno-3145"}), 200
+    return jsonify({"status": "ok", "aluno_id": ALUNO_ID})
 
 
-@app.route("/itens/<item_id>", methods=["PUT"])
+@app.put("/itens/<item_id>")
 def upsert_item(item_id):
-    dados = request.get_json(silent=True) or {}
-    if "nome" not in dados:
+    dados = request.get_json(silent=True)
+    if not isinstance(dados, dict) or "nome" not in dados:
         return jsonify({"erro": "campo 'nome' obrigatorio"}), 400
-    ITENS[item_id] = {"id": item_id, "nome": dados["nome"]}
-    return jsonify(ITENS[item_id]), 200
+    nome = dados["nome"]
+    if not isinstance(nome, str) or not nome.strip():
+        return jsonify({"erro": "campo 'nome' deve ser um texto nao vazio"}), 400
+    return jsonify({"id": item_id, "nome": nome.strip()})
 
 
-@app.route("/resumo", methods=["GET"])
-def resumo_iot():
-    if not os.path.exists(RESUMO_IOT_PATH):
-        return jsonify({"erro": "resumo IoT ainda nao processado"}), 404
-    with open(RESUMO_IOT_PATH, "r", encoding="utf-8") as f:
-        resumo = json.load(f)
-    resp = make_response(jsonify(resumo), 200)
-    resp.headers["X-Aluno-Id"] = "aluno-3145"
-    return resp
+@app.get("/resumo")
+def resumo():
+    caminho = app.config["RESUMO_PATH"]
+    if not os.path.exists(caminho):
+        return jsonify({"erro": "resumo ainda nao processado"}), 404
+    with open(caminho, encoding="utf-8") as f:
+        return jsonify(json.load(f))
 
 
 if __name__ == "__main__":

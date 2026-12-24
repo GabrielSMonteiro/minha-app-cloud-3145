@@ -1,7 +1,0 @@
-{"event_id": "8b346e95-8b12-412d-abfc-e7bcf66e14fe", "device_id": "sensor-3145", "timestamp": "2026-12-24T08:42:38.280738+00:00", "temperatura_c": 19.39, "umidade_pct": 36.8}
-{"event_id": "9f91101a-4775-4b8b-9545-6223cf82e6cc", "device_id": "sensor-3145", "timestamp": "2026-12-24T08:42:38.782978+00:00", "temperatura_c": 20.19, "umidade_pct": 67.2}
-{"event_id": "aad05940-f551-4e40-a853-25e0e8c04423", "device_id": "sensor-3145", "timestamp": "2026-12-24T08:42:39.285768+00:00", "temperatura_c": 22.93, "umidade_pct": 38.6}
-{"event_id": "e77cb568-67c0-43c2-b576-9459cdc2690d", "device_id": "sensor-3145", "timestamp": "2026-12-24T08:42:39.787310+00:00", "temperatura_c": 19.07, "umidade_pct": 71.1}
-{"event_id": "06c95417-9e83-4975-9a50-8b50f6323f63", "device_id": "sensor-3145", "timestamp": "2026-12-24T08:42:40.289904+00:00", "temperatura_c": 18.91, "umidade_pct": 78.4}
-{"event_id": "9f91101a-4775-4b8b-9545-6223cf82e6cc", "device_id": "sensor-3145", "timestamp": "2026-12-24T08:42:38.782978+00:00", "temperatura_c": 20.19, "umidade_pct": 67.2}
-{"event_id": "77fc260e-9eaf-4cb3-8622-362c2d918a2f", "device_id": "sensor-3145", "timestamp": "2026-12-24T08:42:41.292834+00:00", "temperatura_c": "erro_leitura"}
