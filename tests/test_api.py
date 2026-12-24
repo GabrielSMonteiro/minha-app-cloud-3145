@@ -14,7 +14,7 @@ def test_health_retorna_200_com_identificador(client):
     resp = client.get("/health")
     assert resp.status_code == 200
     assert resp.get_json() == {"status": "ok", "aluno_id": "aluno-3145"}
-    assert resp.headers["X-Aluno-Id"] == "aluno-0000"
+    assert resp.headers["X-Aluno-Id"] == "aluno-3145"
 
 
 def test_put_item_valido(client):
