@@ -1,12 +1,13 @@
 venv/
 .venv/
 .vercel/
+.pytest_cache/
 __pycache__/
 *.py[cod]
 *$py.class
 .env
 .env.*
 *.log
+*.db
+estado/
 .DS_Store
-
-.vercel
