@@ -5,13 +5,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+RUN useradd --create-home --shell /bin/bash appuser
+
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
-
-RUN useradd --create-home --shell /bin/bash appuser \
-    && chown -R appuser:appuser /app
+COPY --chown=appuser:appuser . .
 
 USER appuser
 
